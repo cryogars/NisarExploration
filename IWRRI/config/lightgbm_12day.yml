@@ -1,0 +1,46 @@
+# Final LightGBM hyperparameters for 12-day NISAR pairs (Mores Creek Summit). Written by assemble_package.py
+model: LightGBM
+pair_length_days: 12
+feature_set: NISAR + terrain + veg
+features:
+- unw_demean
+- wrapped_sin
+- wrapped_cos
+- coherence
+- delta_sigma0
+- local_inc_angle
+- dem
+- slope
+- aspect_sin
+- aspect_cos
+- canopy_height
+targets:
+  total:
+    column: abs_snow_m
+    units: m
+    params:
+      learning_rate: 0.022677727880651644
+      num_leaves: 33
+      min_child_samples: 17
+      colsample_bytree: 0.9050661132404527
+      subsample: 0.6220365713921358
+      reg_lambda: 0.17825048303719188
+      subsample_freq: 1
+      n_estimators: 341
+  change:
+    column: delta_snow_m
+    units: m
+    params:
+      learning_rate: 0.018404661519911804
+      num_leaves: 54
+      min_child_samples: 19
+      colsample_bytree: 0.9426178220887071
+      subsample: 0.5908065430325896
+      reg_lambda: 1.1397673101607892
+      subsample_freq: 1
+      n_estimators: 289
+fixed:
+  random_state: 42
+  verbose: -1
+source: 'best_settings.json (mores_tuning_all.ipynb): final pooled tuning on all blocks
+  of every 12-day pair; see README'
